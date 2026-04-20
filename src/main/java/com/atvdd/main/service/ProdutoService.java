@@ -26,4 +26,15 @@ public class ProdutoService {
         return repository.listarTudo();
     }
     
+    public ProdutoBean buscarId(int id) {
+        return repository.buscarId(id);
+    }
+    
+    public void editar(ProdutoBean produto) {
+        repository.editar(produto);
+    }
+    
+    public void addProduto(ProdutoBean produto) {
+        repository.addProduto(produto);
+    }
 }

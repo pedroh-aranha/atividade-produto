@@ -36,7 +36,7 @@ public class ProdutoDAO {
                     produto.setId(rs.getInt("id"));
                     produto.setNome(rs.getString("nome"));
                     produto.setCategoria(rs.getString("categoria"));
-                    produto.setPreco(rs.getFloat("preco"));
+                    produto.setPreco(rs.getDouble("preco"));
                     produto.setEstoque(rs.getInt("estoque"));
                     
                     dados.add(produto);
@@ -61,8 +61,8 @@ public class ProdutoDAO {
             if(rs.next()) {
                 produto.setId(rs.getInt("id"));
                 produto.setNome(rs.getString("nome"));
-                produto.setNome(rs.getString("categoria"));
-                produto.setNome(rs.getString("preco"));
+                produto.setCategoria(rs.getString("categoria"));
+                produto.setPreco(rs.getDouble("preco"));
                 produto.setEstoque(rs.getInt("estoque"));
             }
             
@@ -70,5 +70,43 @@ public class ProdutoDAO {
             e.printStackTrace();
         }
          return produto;
+    }
+    
+    public void editar(ProdutoBean produto) {
+        try {
+            Connection conn = Conexao.conectar();
+            PreparedStatement stmt = null;
+
+            stmt = conn.prepareStatement("update produto set nome = ?, categoria = ?, preco = ?, estoque = ? where id = ?");
+
+            stmt.setString(1, produto.getNome());
+            stmt.setString(2, produto.getCategoria());
+            stmt.setDouble(3, produto.getPreco());
+            stmt.setInt(4, produto.getEstoque());
+            stmt.setInt(5, produto.getId());
+
+            stmt.executeUpdate();
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+    
+    public void addProduto(ProdutoBean produto) {
+        try {
+            Connection conn = Conexao.conectar();
+            PreparedStatement stmt = conn.prepareStatement(
+                "INSERT INTO produto (nome, categoria, preco, estoque) VALUES (?, ?, ?, ?)"
+            );
+            stmt.setString(1, produto.getNome());
+            stmt.setString(2, produto.getCategoria());
+            stmt.setDouble(3, produto.getPreco());
+            stmt.setInt(4, produto.getEstoque());
+            stmt.executeUpdate();
+            
+            
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
     }
 }
