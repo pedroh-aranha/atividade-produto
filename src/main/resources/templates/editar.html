@@ -17,7 +17,8 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
         </header>
         <main>
             <h2>Editar Dados</h2>
-            <form th:action="@{/editar}" th:object="${prod}" method="post">
+            <form th:action="@{/editar}" th:object="${produto}" method="post">
+                <input type="hidden" th:field="*{id}">
                 <label>Nome:</label>
                 <input type="text" th:field="*{nome}" />
                 <br /><br />
@@ -25,10 +26,10 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
                 <input type="text" th:field="*{categoria}" />
                 <br /><br />
                 <label>Preço: </label>
-                <input type="number" th:field="*{preco}" />
+                <input type="number" th:field="*{preco}" placeholder="0.00"/>
                 <br/><br/>
                 <label>Estoque: </label>
-                <input type="number" th:field="*{estpque}" />
+                <input type="number" th:field="*{estoque}" />
                 <br/><br/>
                 <button type="submit">Salvar</button>
             </form>

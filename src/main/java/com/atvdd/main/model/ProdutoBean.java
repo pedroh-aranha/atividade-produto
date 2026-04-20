@@ -12,13 +12,13 @@ public class ProdutoBean {
     private int id;
     private String nome;
     private String categoria;
-    private float preco;
+    private double preco;
     private int estoque;
 
     public ProdutoBean() {
     }
 
-    public ProdutoBean(int id, String nome, String categoria, float preco, int estoque) {
+    public ProdutoBean(int id, String nome, String categoria, double preco, int estoque) {
         this.id = id;
         this.nome = nome;
         this.categoria = categoria;
@@ -54,7 +54,7 @@ public class ProdutoBean {
         return preco;
     }
 
-    public void setPreco(float preco) {
+    public void setPreco(double preco) {
         this.preco = preco;
     }
 
